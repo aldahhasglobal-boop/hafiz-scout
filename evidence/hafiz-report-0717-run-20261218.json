@@ -1,0 +1,171 @@
+{
+  "agent": "Hafiz Scout",
+  "files_scanned": 5,
+  "files_with_findings": 3,
+  "highest_risk": "critical",
+  "steps": 12,
+  "seconds": 254.0,
+  "model_error": null,
+  "summary": "The file `hr/onboarding-new-hires.md` contains real personal data (IBANs, Saudi National IDs, Iqama, phone numbers). Fix: Redact all masked sensitive information (e.g., replace `SA03 **** **** 7519` with `[REDACTED]`).  \nThe file `qa/test-fixtures.csv` contains test/sample data with masked Saudi National IDs, Iqama, and phone numbers. Fix: Remove or anonymize test data entries.  \nThe file `support/ticket-4471.txt` contains real personal data (Saudi National ID, payment card, phone number). Fix: Redact all masked sensitive information.  \nNo personal data found in `README.txt` or `release-notes.md`.",
+  "files": [
+    {
+      "path": "hr/onboarding-new-hires.md",
+      "risk": "critical",
+      "counts": {
+        "iban": 1,
+        "sa_national_id": 1,
+        "sa_iqama": 1,
+        "phone": 2,
+        "sensitive_context": 1
+      },
+      "findings": [
+        {
+          "type": "iban",
+          "label_en": "Bank account (IBAN)",
+          "label_ar": "رقم حساب بنكي (آيبان)",
+          "severity": "high",
+          "masked": "SA03 **** **** 7519",
+          "context": "al Al-Harbi | [1*******77] | [0551****67] | [SA03 **** **** 7519] | | Ravi Kumar (resident) | [2*******74]"
+        },
+        {
+          "type": "sa_national_id",
+          "label_en": "Saudi National ID",
+          "label_ar": "رقم الهوية الوطنية السعودية",
+          "severity": "high",
+          "masked": "1*******77",
+          "context": "| |---|---|---|---| | Faisal Al-Harbi | [1*******77] | [0551****67] | [SA03 **** **** 7519]"
+        },
+        {
+          "type": "sa_iqama",
+          "label_en": "Saudi Iqama (resident ID)",
+          "label_ar": "رقم الإقامة",
+          "severity": "high",
+          "masked": "2*******74",
+          "context": "[SA03 **** **** 7519] | | Ravi Kumar (resident) | [2*******74] | [+9665****21] | | Medical clearanc"
+        },
+        {
+          "type": "phone",
+          "label_en": "Mobile phone number",
+          "label_ar": "رقم جوال",
+          "severity": "medium",
+          "masked": "0551****67",
+          "context": "-|---| | Faisal Al-Harbi | [1*******77] | [0551****67] | [SA03 **** **** 7519] | | Rav"
+        },
+        {
+          "type": "phone",
+          "label_en": "Mobile phone number",
+          "label_ar": "رقم جوال",
+          "severity": "medium",
+          "masked": "+9665****21",
+          "context": "| Ravi Kumar (resident) | [2*******74] | [+9665****21] | | Medical clearance: Faisal — diagnos"
+        }
+      ],
+      "verdict": "real_personal_data",
+      "action": "redact IBAN, Saudi National ID, Iqama, and phone numbers",
+      "reason": "Contains sensitive personal information of individuals",
+      "by": "model"
+    },
+    {
+      "path": "qa/test-fixtures.csv",
+      "risk": "high",
+      "counts": {
+        "sa_national_id": 1,
+        "sa_iqama": 1,
+        "phone": 2
+      },
+      "findings": [
+        {
+          "type": "sa_national_id",
+          "label_en": "Saudi National ID",
+          "label_ar": "رقم الهوية الوطنية السعودية",
+          "severity": "high",
+          "masked": "1*******08",
+          "context": "case,sample_id,sample_phone,notes TC-01,[1*******08],[0500****00],synthetic sample data for fo"
+        },
+        {
+          "type": "sa_iqama",
+          "label_en": "Saudi Iqama (resident ID)",
+          "label_ar": "رقم الإقامة",
+          "severity": "high",
+          "masked": "2*******06",
+          "context": "le data for form validation tests TC-02,[2*******06],[0511****11],dummy example record"
+        },
+        {
+          "type": "phone",
+          "label_en": "Mobile phone number",
+          "label_ar": "رقم جوال",
+          "severity": "medium",
+          "masked": "0500****00",
+          "context": "_id,sample_phone,notes TC-01,[1*******08],[0500****00],synthetic sample data for form validati"
+        },
+        {
+          "type": "phone",
+          "label_en": "Mobile phone number",
+          "label_ar": "رقم جوال",
+          "severity": "medium",
+          "masked": "0511****11",
+          "context": "form validation tests TC-02,[2*******06],[0511****11],dummy example record"
+        }
+      ],
+      "verdict": "test_or_sample",
+      "action": "remove test data entries",
+      "reason": "Contains test/sample data with masked Saudi National IDs, Iqama, and phone numbers",
+      "by": "model"
+    },
+    {
+      "path": "support/ticket-4471.txt",
+      "risk": "high",
+      "counts": {
+        "sa_national_id": 1,
+        "payment_card": 1,
+        "phone": 1
+      },
+      "findings": [
+        {
+          "type": "sa_national_id",
+          "label_en": "Saudi National ID",
+          "label_ar": "رقم الهوية الوطنية السعودية",
+          "severity": "high",
+          "masked": "1*******22",
+          "context": "العميل يطلب استرداد المبلغ. رقم الهوية [1*******22] والجوال [0509****43]. تم التحويل سابقًا إ"
+        },
+        {
+          "type": "payment_card",
+          "label_en": "Payment card number",
+          "label_ar": "رقم بطاقة دفع",
+          "severity": "high",
+          "masked": "4111 **** **** 1111",
+          "context": "[0509****43]. تم التحويل سابقًا إلى البطاقة [4111 **** **** 1111]. يرجى التواصل عبر support@acme-retail.s"
+        },
+        {
+          "type": "phone",
+          "label_en": "Mobile phone number",
+          "label_ar": "رقم جوال",
+          "severity": "medium",
+          "masked": "0509****43",
+          "context": "د المبلغ. رقم الهوية [1*******22] والجوال [0509****43]. تم التحويل سابقًا إلى البطاقة [4111 **** **** 1111]"
+        }
+      ],
+      "verdict": "real_personal_data",
+      "action": "redact Saudi National ID, payment card, and phone number",
+      "reason": "Contains real personal data including masked Saudi National ID and payment card details",
+      "by": "model"
+    },
+    {
+      "path": "README.txt",
+      "risk": "none",
+      "counts": {},
+      "findings": [],
+      "verdict": "clean"
+    },
+    {
+      "path": "release-notes.md",
+      "risk": "none",
+      "counts": {},
+      "findings": [],
+      "verdict": "clean"
+    }
+  ],
+  "nudges": 1,
+  "fallback_files": 0
+}

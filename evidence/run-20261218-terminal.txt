@@ -1,0 +1,7 @@
+The file `hr/onboarding-new-hires.md` contains real personal data (IBANs, Saudi National IDs, Iqama, phone numbers). Fix: Redact all masked sensitive information (e.g., replace `SA03 **** **** 7519` with `[REDACTED]`).  
+The file `qa/test-fixtures.csv` contains test/sample data with masked Saudi National IDs, Iqama, and phone numbers. Fix: Remove or anonymize test data entries.  
+The file `support/ticket-4471.txt` contains real personal data (Saudi National ID, payment card, phone number). Fix: Redact all masked sensitive information.  
+No personal data found in `README.txt` or `release-notes.md`.
+report: out/hafiz-report.md
+json: out/hafiz-report.json
+tracing: on
